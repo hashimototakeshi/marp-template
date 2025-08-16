@@ -1,0 +1,7 @@
+{
+    "markdown.marp.themes": [
+        "theme/lecture-slide.css"
+    ],
+    "markdown.marp.exportType": "pdf",
+    "markdown.marp.browserPath": "node_modules/puppeteer/.local-chromium/"
+}
