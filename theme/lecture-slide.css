@@ -20,7 +20,8 @@
   --c-accent: #DF6043;
   --c-primary-sub: #104670;
   --c-text: #1C2024;
-  --c-blockquote-text: rgba(102, 102, 102, 0.75);
+  --c-blockquote-text: rgba(51,51,51, 0.95);
+  --c-footer: #5C6BC0;
 
   --color-gb-danger: #fcf4f0;
   --color-gb-danger-border: #DF6043;
@@ -98,6 +99,12 @@ section h6 {
 code {
   font-family: var(--font-code);
 }
+mark {
+  /* リセットします */
+  color: inherit;
+  background-color: inherit;
+}
+
 
 header {
   position: fixed;
@@ -112,6 +119,7 @@ header {
 
 footer {
   font-size: 0.5rem;
+  color: var(--c-footer);
 }
 /* pagenumber */
 section::after {
@@ -309,41 +317,147 @@ section.noimage {
   background-image: none;
 }
 /** 写真説明 ================= */
+
 section.photo-caption {
+  position: relative;
   justify-content: flex-end;
-  padding-bottom: 3rem;
+  padding: 2rem 2rem 3rem;
   background-image: none;
 }
 
+/* 写真位置調整は既存のまま */
 section.photo-caption[data-marpit-advanced-background-split="right"] figure {
   background-position: right bottom !important;
 }
 
-section.photo-caption > h1 
-{
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-  color: var(--c-secondary);
-  margin: 0;
-  padding: 1rem;
-  font-size: 2rem;
+/* 共通: 行ごと分割させない・角丸なし・余白控えめ */
+section.photo-caption > h1,
+section.photo-caption > p {
+  display: inline-block;       /* 行ごとに背景を分けない */
+  margin: 0.15rem 0;
+  padding: 0.5rem 0.75rem;
+  line-height: 1.35;
+  border-radius: 0;            /* 角丸なし */
+  text-shadow: none;           /* 影は基本オフ */
+  max-width: min(42rem, 90%);  /* 長文でも読みやすい幅 */
   text-align: left;
-  background-color: rgba(255, 255, 255, 0.3);
 }
 
-section.photo-caption > p {
-  font-weight: 600;
-  color: var(--c-secondary);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-  background-color: rgba(255, 255, 255, 0.3);
+/* 明るい写真向け：見出し・本文の色を変数で上書き */
+section.photo-caption.is-light {
+  --h1-color: #10223e;  /* 見出し（h1 / marp-h1） */
+  --text-color: #10223e;/* 本文（p 等、テーマが var(--text-color) を使う場合） */
+}
+
+/* 暗い写真向け：白字に */
+section.photo-caption.is-dark {
+  --h1-color: #ffffff;
+  --text-color: #ffffff;
+}
+
+/* パネル内の文字サイズ */
+section.photo-caption > h1,
+section.photo-caption .caption > h1 
+{ font-size: 1.2em; font-weight: 700; margin: 0.15rem 0 0.2rem 0;}
+section.photo-caption > p,
+section.photo-caption .caption > p
+{ font-size: 0.95em; font-weight: 600; margin: 0.15rem 0 0 0;}
+
+/* 明るい写真向け（濃い青文字＋白半透明背景） */
+section.photo-caption.is-light  :is(h1, marp-h1),
+section.photo-caption.is-light p {
+  color: #10223e;                       /* 濃い青系（黒より柔らかい） */
+}
+/* 暗い写真向け（白文字＋黒半透明背景＋ごく薄い影） */
+section.photo-caption.is-dark  :is(h1, marp-h1),
+section.photo-caption.is-dark p {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+
+/* キャプション全体を1枚のパネルに */
+section.photo-caption .caption {
+  display: inline-block;
   margin: 0;
-  font-size: 1.2rem;
-  padding-left: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0;                 /* 角丸なし */
+  max-width: min(42rem, 90%);
+}
+
+/* パネルの色味：is-light / is-darkで切替 */
+section.photo-caption.is-light .caption {
+  background-color: rgba(255,255,255,0.78);
+  color: #10223e;
+}
+section.photo-caption.is-dark .caption {
+  background-color: rgba(0,0,0,0.55);
+  color: #ffffff;
+}
+
+/* 暗い写真向けに白文字へごく薄い影（任意） */
+section.photo-caption.is-dark .caption > * {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.35);
 }
 
 section.photo-caption > footer {
   display: none;
 }
 
+/** カードグリッド */
+/* グリッド親 */
+section :is(.card-grid){
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 0;
+  padding: 0;
+}
+
+/* カード本体 */
+section :is(.card){
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg, rgba(255,255,255,0.9));
+  color: var(--card-fg, #10223e);
+  border: 1px solid rgba(0,0,0,0.4);
+  border-radius: 8px;         /* ← 角丸 */
+  overflow: hidden;            /* ← 画像も角丸に沿って切り抜く */
+}
+
+/* 画像 */
+section :is(.card) > p:first-child {
+  margin: 0;        /* 上下余白をゼロに */
+  padding: 0;       /* 内側余白もゼロに */
+}
+section :is(.card) > p:first-child img {
+  display: block; /* インラインゆえの隙間を消す */
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin:0;
+  border: 0;
+}
+
+/* テキスト領域 */
+section :is(.card) > :where(h1,h2,h3,h4,h5,p){
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  line-height: 1.45;
+}
+
+/* タイトル控えめサイズ */
+section :is(.card) > h4 { font-size: 1em; font-weight: 700; }
+
+/* スライド全体で色を切替（is-light / is-dark をセクションに付与） */
+section.is-light { --card-fg: #10223e; --card-bg: rgba(255,255,255,0.9); }
+section.is-dark  { --card-fg: #ffffff; --card-bg: rgba(0,0,0,0.55); }
+section.is-dark  :is(.card) > * { text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+
+
+
+
+/** アラートメッセージ　 */
 .alert h1, .alert h2, .alert h3, .alert h4, .alert h5, .alert h6 {
   margin-bottom: 0.2em;
 }

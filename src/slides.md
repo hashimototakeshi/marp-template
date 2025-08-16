@@ -1,7 +1,7 @@
 ---
 marp: true
 theme: lecture-slide
-footer: '***Technology for World Peace*** No.1 Solutions Inc. Edtech Dep.'
+footer: 'Technology for World Peace No.1 Solutions Inc. Edtech Dep.'
 paginate: true
 transition: fade
 style: 'div.mermaid { all: unset; text-align:center;} @import url(https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css); @import url(https://use.fontawesome.com/releases/v5.6.1/css/all.css);'
@@ -95,13 +95,6 @@ _class: subtitle
 _class: subtitle
 -->
 ```
----
-<!-- _class: photo-caption -->
-![bg](../img/common/step1.png)
-
-# photo-captionとしたときはこうなります
-説明文はこうなる
-この写真の説明です
 
 ---
 <!-- _class: bigtitle -->
@@ -161,6 +154,60 @@ $^{[1]}$
   漢<rt>かん</rt>字<rt>じ</rt>
 </ruby>
 ```
+
+---
+<!-- _class: photo-caption is-light -->
+![bg](../img/common/step1.png)
+
+:::_ {.caption}
+
+# photo-caption is-light としたときはこうなります
+説明文はこうなる
+この写真の説明です
+
+:::
+---
+<!-- _class: photo-caption is-dark -->
+![bg](../img/common/step1.png)
+
+:::_ {.caption}
+
+# photo-caption is-dark としたときはこうなります
+説明文はこうなる
+この写真の説明です
+
+:::
+
+---
+<!-- _class: cards is-light -->
+# 展開するクラス
+
+::::_ {.card-grid}
+:::_ {.card}
+![class=thumb](../img/common/step1.png)
+#### タイトルA
+説明テキストが入ります。2〜3行を想定。
+:::
+
+:::_ {.card}
+![class=thumb](../img/common/step1.png)
+#### タイトルB
+説明テキストが入ります。2〜3行を想定。
+:::
+
+:::_ {.card}
+![class=thumb](../img/common/step1.png)
+#### タイトルC
+説明テキストが入ります。2〜3行を想定。
+:::
+:::_ {.card}
+![class=thumb](../img/common/step1.png)
+#### タイトルC
+説明テキストが入ります。2〜3行を想定。
+:::
+::::
+
+
 ---
 <!-- _class: bigtitle -->
 
